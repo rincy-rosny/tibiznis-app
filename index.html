@@ -1,0 +1,133 @@
+!DOCTYPE html>
+
+<html lang="ht">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>TiBiznis</title>
+
+<style>
+
+body{font-family:Arial;background:#f1f5f4;margin:0;color:#18352e}
+
+header{background:#145c46;color:white;padding:25px}
+
+main{padding:18px;max-width:600px;margin:auto}
+
+.card{background:white;padding:18px;border-radius:12px;margin:14px 0}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+input,select,button{width:100%;padding:13px;margin-top:10px;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+
+button{background:#145c46;color:white;border:0;font-weight:bold}
+
+h1{margin:0}
+
+.value{font-size:22px;font-weight:bold;color:#145c46}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>TiBiznis 🇭🇹</h1>
+
+<p>Jesyon lavant, depans ak benefis</p>
+
+</header>
+
+<main>
+
+<div class="grid">
+
+<div class="card">Lavant<div class="value" id="sales">0 G</div></div>
+
+<div class="card">Depans<div class="value" id="expenses">0 G</div></div>
+
+<div class="card">Benefis<div class="value" id="profit">0 G</div></div>
+
+<div class="card">Tranzaksyon<div class="value" id="count">0</div></div>
+
+</div>
+
+<div class="card">
+
+<h3>Nouvo tranzaksyon</h3>
+
+<select id="type">
+
+<option value="sale">Lavant</option>
+
+<option value="expense">Depans</option>
+
+</select>
+
+<input id="description" placeholder="Deskripsyon">
+
+<input id="amount" type="number" placeholder="Montan an goud">
+
+<button onclick="add()">Anrejistre tranzaksyon</button>
+
+</div>
+
+<div class="card">
+
+<h3>Istorik</h3>
+
+<div id="history">Pa gen tranzaksyon.</div>
+
+</div>
+
+</main>
+
+<script>
+
+let data=JSON.parse(localStorage.getItem("tb")||"[]");
+
+function render(){
+
+let s=data.filter(x=>x.type==="sale").reduce((a,x)=>a+x.amount,0);
+
+let e=data.filter(x=>x.type==="expense").reduce((a,x)=>a+x.amount,0);
+
+sales.textContent=s.toLocaleString()+" G";
+
+expenses.textContent=e.toLocaleString()+" G";
+
+profit.textContent=(s-e).toLocaleString()+" G";
+
+count.textContent=data.length;
+
+history.innerHTML=data.map(x=>"<p>"+x.description+" : "+x.amount+" G ("+(x.type==="sale"?"Lavant":"Depans")+")</p>").join("")||"Pa gen tranzaksyon.";
+
+localStorage.setItem("tb",JSON.stringify(data));
+
+}
+
+function add(){
+
+let d=description.value.trim(),a=Number(amount.value);
+
+if(!d||a<=0){alert("Ranpli tout chan yo.");return}
+
+data.push({description:d,amount:a,type:type.value});
+
+description.value="";amount.value="";render();
+
+}
+
+render();
+
+</script>
+
+</body>
+
+</html>
